@@ -27,12 +27,14 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # 403/429 are usually bot-blocking, not truly dead, so accept them.
+          # LinkedIn answers bots with HTTP 999, so it is skipped rather than reported as broken.
           args: >-
             --no-progress
             --accept 200,206,403,429
             --max-retries 2
             --timeout 20
             --exclude-mail
+            --exclude "linkedin\.com"
             "./index.html" "./README.md"
           format: markdown
           output: ./lychee-report.md

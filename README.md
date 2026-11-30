@@ -43,7 +43,7 @@ never drift out of sync.
 | `type` | `scholarship` · `fellowship` · `summer-school` · `internship` · `travel-grant` · `postdoc` · `phd` · `grant` · `database` |
 | `dest` | Destination country / region (free text) |
 | `levels[]` | `undergrad` · `masters` · `phd` · `postdoc` · `recent-grad` |
-| `fields[]` | `any` · `engineering` · `mechanical` · `aerospace` · `fluids` · `physics` · `cs` |
+| `fields[]` | `any` · `engineering` · `mechanical` · `aerospace` · `fluids` · `physics` · `cs` · `bio` (life sciences) |
 | `scope` | `worldwide` · `restricted` · `region` · `host-enrolled` · `us-only` |
 | `scopeNote` | The eligibility catch in one sentence (nationality, residence, host-nomination…) |
 | `funding` | `full` · `partial` · `stipend` · `varies` — never guess `full`; if travel or tuition isn't covered it's `partial`, and say so |
@@ -79,7 +79,7 @@ never drift out of sync.
 - Pulling from real structured feeds where they exist (e.g. EURAXESS, some society RSS).
 - Deadline calendar export / weekly digest.
 - More entries: DAAD RISE, Argonne ATPESC, EuroHPC/EPCC HPC schools, JSPS Summer Program,
-  ThinkSwiss, Amgen Scholars, KITP programs — all good candidates to add through the pipeline above.
+  ThinkSwiss, the other Amgen Scholars regions (US, Europe, Canada, Australia), KITP programs — all good candidates to add through the pipeline above.
 
 ## Licensing
 
@@ -87,6 +87,13 @@ never drift out of sync.
 - **Site code:** MIT (see `LICENSE`).
 - Program names and official descriptions belong to their respective providers; we link to
   authoritative sources and write original summaries.
+
+## Where to find more
+
+The site has a **Where to spot new opportunities** section (the `#find-more` anchor, just above the footer) listing feeds
+worth following, such as Scholarships Corner on LinkedIn, Amgen Scholars and Pathways to Science. Those are discovery
+channels, not sources: anything found there is verified on the official page before it goes into `DATA`. To suggest
+another feed, open an issue.
 
 ## Data accuracy
 

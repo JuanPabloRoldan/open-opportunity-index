@@ -177,6 +177,17 @@ main .wrap{padding:26px 20px 10px}
 .empty button{margin-top:14px;font-family:var(--mono);font-size:13px;border:1px solid var(--chart);
   color:var(--chart);background:none;border-radius:8px;padding:9px 14px;cursor:pointer}
 
+/* ---------- Where to find more (lead sources) ---------- */
+.leads .wrap{padding:30px 20px 4px}
+.leads h2{font-family:var(--display);font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+.leads .lede2{font-size:14px;color:var(--ink-soft);margin:0 0 14px;max-width:75ch}
+.leads ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.leads li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+.leads li a{font-family:var(--display);font-weight:600;font-size:16px;text-decoration:none;display:block;margin-bottom:3px}
+.leads li a:hover{text-decoration:underline}
+.leads .kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);display:block;margin-bottom:4px}
+
 /* ---------- Page footer ---------- */
 footer.site{margin-top:40px;background:var(--ink);color:#c4d3e2}
 footer.site .wrap{padding:34px 20px;display:grid;gap:20px;grid-template-columns:1.4fr 1fr}
@@ -231,6 +242,7 @@ footer.site .meta{font-family:var(--mono);font-size:11.5px;color:#7f96ac;margin-
       <a class="primary" id="submitLink" href="#">＋ Submit an opportunity</a>
       <a id="repoLink" href="#">◇ Source on GitHub</a>
       <a id="dataLink" href="#" download>⬇ Download data (JSON)</a>
+      <a href="#find-more">◎ Where to find more</a>
     </nav>
 
     <div class="legend" aria-label="Eligibility signal legend">
@@ -243,6 +255,9 @@ footer.site .meta{font-family:var(--mono);font-size:11.5px;color:#7f96ac;margin-
   </div>
 </header>
 
+<!-- The toolbar is sticky only inside this wrapper, so it scrolls away once the
+     results end and doesn't cover the "Where to find more" section below. -->
+<div class="results-area">
 <!-- =========================================================================
      TOOLBAR / FILTERS
      ========================================================================= -->
@@ -268,6 +283,37 @@ footer.site .meta{font-family:var(--mono);font-size:11.5px;color:#7f96ac;margin-
     <div class="grid" id="grid"></div>
   </div>
 </main>
+</div><!-- /.results-area -->
+
+<!-- =========================================================================
+     WHERE TO FIND MORE — feeds worth following for new leads.
+     These are discovery channels, not sources of truth: anything spotted here
+     still has to be verified on the official page before it goes into DATA.
+     ========================================================================= -->
+<section class="leads" id="find-more" aria-labelledby="leadsTitle">
+  <div class="wrap">
+    <h2 id="leadsTitle">Where to spot new opportunities</h2>
+    <p class="lede2">
+      Feeds and directories worth following between updates. Some of these repost calls from other sites, so
+      treat them as <b>leads</b>. Open the official page before you apply, and if it checks out, submit it here.
+      The <b>Database</b> filter above lists more search portals (EURAXESS, DAAD, ProFellow, the NSF REU directory).
+    </p>
+    <ul>
+      <li><span class="kind">LinkedIn feed · aggregator</span>
+        <a href="https://www.linkedin.com/company/scholarshipscorner">Scholarships Corner</a>
+        Daily posts on funded scholarships, summer schools and research programs worldwide. Its posts use lnkd.in
+        short links, so follow through to the university's own page.</li>
+      <li><span class="kind">Program network · official</span>
+        <a href="https://amgenscholars.com/">Amgen Scholars</a>
+        Funded summer research in the life sciences at 20+ universities across the US, Europe, Asia, Canada and
+        Australia. Most calls close around 1 February.</li>
+      <li><span class="kind">Directory · NSF-funded</span>
+        <a href="https://pathwaystoscience.org/Undergrads.aspx">Pathways to Science</a>
+        Searchable list of 600+ STEM summer research programs, paid internships and scholarships, mostly in the US.
+        Check each listing's citizenship rules.</li>
+    </ul>
+  </div>
+</section>
 
 <!-- =========================================================================
      FOOTER
@@ -306,7 +352,7 @@ const SITE = {
   title: "Funding you can actually apply for.",
   repoUrl:   "https://github.com/juanpabloroldan/open-opportunity-index",           // ← your repo
   submitUrl: "https://github.com/juanpabloroldan/open-opportunity-index/issues/new/choose", // ← issue form
-  updated:   "2026-10-19"                    // ← bump when you edit the data
+  updated:   "2026-11-30"                    // ← bump when you edit the data
 };
 
 /* ============================================================================
@@ -317,7 +363,7 @@ const SITE = {
              travel-grant | exchange | postdoc | grant | database
    levels  : undergrad | masters | phd | postdoc | recent-grad        (array)
    fields  : any | engineering | mechanical | aerospace | fluids |
-             physics | cs                                             (array)
+             physics | cs | bio                                       (array)
    scope   : worldwide | restricted | region | host-enrolled | us-only
    funding : full | partial | stipend | varies
    demo    : optional string, e.g. "Women only" (adds a purple flag)
@@ -674,6 +720,13 @@ const DATA = [
   url:"https://www.mitacs.ca/our-programs/globalink-research-internship-students/",
   desc:"A funded 12-week summer research placement in a Canadian university lab for top international undergraduates." },
 
+{ name:"Amgen Scholars Asia Program", provider:"National University of Singapore (Amgen Foundation)", type:"internship",
+  dest:"Singapore + symposium in Japan", levels:["undergrad"], fields:["bio"], scope:"region",
+  scopeNote:"Undergraduates at a university in Asia (no citizenship rule), in biology, biotech, biomedical or pharmaceutical sciences, with 1+ year done and at least one semester left after the summer; PhD interest expected.",
+  funding:"full", fundNote:"Housing, SGD 6,000 stipend, travel grant up to SGD 1,500 and visa fees (international); local scholars get housing, stipend and Japan airfare. Bring your own health insurance", deadline:"Typically opens Nov, closes ~1 Feb", verified:"2026-11-30",
+  url:"https://www.dbs.nus.edu.sg/outreach/amgen-scholars-program/",
+  desc:"An eight-week summer research placement in an NUS life-sciences lab, followed by the Amgen Scholars Asia symposium in Japan where you present your project." },
+
 { name:"IAESTE Traineeships", provider:"Int'l Association for the Exchange of Students for Technical Experience", type:"exchange",
   dest:"80+ member countries", levels:["undergrad","masters"], fields:["engineering","cs","physics","mechanical"], scope:"restricted",
   scopeNote:"Apply through your country's IAESTE national committee; open to STEM students from member countries.",
@@ -853,7 +906,7 @@ const GROUPS = [
     ["Undergraduate","undergrad"],["Master's","masters"],["PhD","phd"],["Postdoc","postdoc"],["Recent grad","recent-grad"]]},
   { key:"fields",label:"Field", opts:[
     ["Any field","any"],["Engineering","engineering"],["Mechanical","mechanical"],["Aerospace","aerospace"],
-    ["Fluids / CFD","fluids"],["Physics","physics"],["Comp. sci.","cs"]]},
+    ["Fluids / CFD","fluids"],["Physics","physics"],["Comp. sci.","cs"],["Life sciences","bio"]]},
   { key:"scope", label:"Eligibility", opts:[
     ["Open worldwide","worldwide"],["Restricted countries","restricted"],["Region-locked","region"],
     ["Enrol in host","host-enrolled"],["Citizenship-restricted","us-only"]]},
@@ -873,7 +926,7 @@ const TYPE_LABEL = {scholarship:"Scholarship",fellowship:"Fellowship","summer-sc
   internship:"Research internship","travel-grant":"Travel grant",exchange:"Exchange / mobility",postdoc:"Postdoc",phd:"PhD position",
   grant:"Grant",database:"Database"};
 const FIELD_LABEL = {any:"Any field",engineering:"Engineering",mechanical:"Mechanical",aerospace:"Aerospace",
-  fluids:"Fluids/CFD",physics:"Physics",cs:"CS"};
+  fluids:"Fluids/CFD",physics:"Physics",cs:"CS",bio:"Life sci."};
 const LEVEL_LABEL = {undergrad:"Undergrad",masters:"Master's",phd:"PhD",postdoc:"Postdoc","recent-grad":"Recent grad"};
 
 /* ---- State ----
