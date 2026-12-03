@@ -1,0 +1,4 @@
+# Discovery job outputs (see scripts/discover)
+.discovery/
+discovery-report.md
+discovery-candidates.json

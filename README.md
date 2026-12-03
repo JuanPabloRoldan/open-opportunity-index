@@ -69,14 +69,65 @@ never drift out of sync.
   is the "does a human still vouch for this?" check that a link-checker can't make — a URL can
   resolve perfectly while the programme quietly changed its rules. Logic lives in
   `scripts/check-staleness.mjs`, which parses the `DATA` array straight out of `index.html`.
-- Deliberately **not** doing blind web-scraping: layouts change, terms of service vary, and
-  scraped entries reintroduce the exact "unverified, eligibility-buried" problem this project
-  exists to fix. Scheduled link + staleness checks plus human-verified submissions is the
-  durable model.
+- **`.github/workflows/discover.yml`** runs every Wednesday and looks for **new leads** (see
+  [Discovery](#discovery-finding-new-leads) below). It posts them for review and never edits
+  `index.html` itself.
+- Still deliberately **not** scraping entries straight into the dataset: layouts change, terms of
+  service vary, and scraped entries reintroduce the exact "unverified, eligibility-buried" problem
+  this project exists to fix. Automation finds and ranks leads; a human verifies and adds them.
+
+### Discovery: finding new leads
+
+Many niche calls (a one-off turbulence summer school, a lab's travel grant) never reach the big
+lists and only turn up by chance. The discovery job reads a handful of feeds every week, keeps
+posts that look like opportunities in our fields, and posts the new ones as a comment on a single
+open **🔎 Opportunity leads to review** issue.
+
+How it works (code in `scripts/discover/`):
+
+1. **Read sources** listed in `sources.json`: RSS/Atom feeds (aggregators, Google Alerts) and
+   `html-links` sources, which watch an official listing page (say, a department's "summer
+   schools" page) and report new links on it.
+2. **Keep the relevant ones**: posts from the last 3 weeks that mention an opportunity type, ranked
+   by how many of our fields they mention (fluids, aerospace, CFD…). Terms are in `rules.json`.
+3. **Follow each repost to the provider's own page.** Aggregators are only leads, so the job opens
+   the post, picks the official link out of it, and reads that page.
+4. **Score legitimacy (0–100)** in `legitimacy.mjs`, with the reasons listed under each lead:
+   - Raises it: the domain is already used by an entry in the index, an institutional domain
+     (`.edu`, `.gov`, `.ac.uk`, `.europa.eu`…), or the trusted-organisation list.
+   - Lowers it: fees to apply, requests for bank/card/Social Security details, wire transfer,
+     gift-card or crypto payment, a Gmail/Yahoo-style contact address, WhatsApp/Telegram contact,
+     "guaranteed admission", pressure language ("act now", "limited slots"), too-good weekly pay,
+     URL shorteners, bare IP addresses, look-alike domains (`harvard-scholarship.com`), spammy TLDs,
+     and no official page at all. "No application fee" doesn't count against it.
+   - **Held back**: any hard red flag (pay-to-apply, bank details, untraceable payment, a domain
+     posing as a famous institution, "you've been selected") hides the lead in a collapsed section,
+     whatever the score. On a university or already-trusted site, fee and payment mentions are only
+     warnings, since real summer schools often charge a registration fee.
+5. **Skip duplicates**: same official URL or near-identical name as an index entry, the same call
+   reposted by several feeds, and anything reported in an earlier run.
+6. **Report**: strong leads first, each with its reasons, a link to the official page, and a draft
+   `{ … }` entry with the fields it could guess and `TODO` for the rest.
+
+The score only orders the review. A strong lead still has to be checked on the official page
+before it goes into `DATA`.
+
+**Add a Google Alert** (the closest thing to LinkedIn's "found it by accident"): at
+[google.com/alerts](https://www.google.com/alerts), create an alert such as
+`"summer school" turbulence OR "fluid dynamics" funded`, open *Show options*, set **Deliver to:
+RSS feed**, then copy the feed URL into a new `sources.json` entry (`"kind": "search-alert"`;
+there's a disabled example to copy). One alert per niche works best.
+
+**Run it locally**: `node scripts/discover/discover.mjs` (needs internet). Tests run offline
+against `scripts/discover/fixtures/`: `node --test scripts/discover/discover.test.mjs`. You can
+also start a run from the **Actions** tab.
+
+LinkedIn isn't a source: it blocks automated access and its terms forbid scraping.
 
 ### Sensible next steps (not built yet)
 
-- Pulling from real structured feeds where they exist (e.g. EURAXESS, some society RSS).
+- More discovery sources: EURAXESS, society newsletters, official "summer schools" pages for the
+  `html-links` watcher.
 - Deadline calendar export / weekly digest.
 - More entries: DAAD RISE, Argonne ATPESC, EuroHPC/EPCC HPC schools, JSPS Summer Program,
   ThinkSwiss, the other Amgen Scholars regions (US, Europe, Canada, Australia), KITP programs — all good candidates to add through the pipeline above.

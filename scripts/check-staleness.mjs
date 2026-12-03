@@ -1,25 +1,16 @@
 #!/usr/bin/env node
 // Flags opportunities not re-verified within STALE_MONTHS (default 6).
-// Reads the DATA array straight out of index.html, so there's one source of truth.
+// Reads the DATA array straight out of index.html (see lib/load-data.mjs).
 // Exit codes: 0 = all fresh, 1 = some stale (report written), 2 = couldn't parse.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
+import { loadData } from "./lib/load-data.mjs";
 
 const STALE_MONTHS = Number(process.env.STALE_MONTHS || 6);
-const html = readFileSync("index.html", "utf8");
-
-const start = html.indexOf("const DATA = [");
-const end = start === -1 ? -1 : html.indexOf("];", start);
-if (start === -1 || end === -1) {
-  console.error("Could not locate the DATA array in index.html.");
-  process.exit(2);
-}
-const arrayText = html.slice(start + "const DATA = ".length, end + 1); // "[ ... ]"
 
 let data;
 try {
-  // The array is a JS object literal (unquoted keys), so evaluate it in a sandboxed function.
-  data = Function('"use strict"; return (' + arrayText + ");")();
+  data = loadData();
 } catch (e) {
   console.error("Failed to parse the DATA array:", e.message);
   process.exit(2);

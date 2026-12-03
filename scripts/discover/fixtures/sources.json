@@ -1,0 +1,8 @@
+{ "sources": [
+  { "id": "test-aggregator", "name": "Test Aggregator", "type": "rss", "kind": "aggregator",
+    "url": "https://opportunitydesk.org/feed/", "followLinks": true },
+  { "id": "test-official", "name": "Test Official Page", "type": "html-links", "kind": "official",
+    "url": "https://www.vki.ac.be/courses/" },
+  { "id": "test-broken", "name": "Test Broken Feed", "type": "rss", "kind": "aggregator",
+    "url": "https://broken.example.org/feed/" }
+] }
