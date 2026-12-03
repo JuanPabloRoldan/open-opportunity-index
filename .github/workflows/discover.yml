@@ -1,0 +1,109 @@
+name: Discover opportunities
+
+# Weekly lead-finder. Reads the feeds in scripts/discover/sources.json, follows each
+# relevant post to the provider's own page, scores how legitimate it looks, skips
+# anything already in index.html or already reported, and posts the new leads as a
+# comment on ONE open "discovery" issue. It never edits index.html: a human checks each
+# lead on the official page and adds it the usual way.
+#
+# On a pull request that touches the discovery code it runs the tests and a dry run
+# (report in the job summary, no issue, nothing remembered).
+on:
+  schedule:
+    - cron: "0 8 * * 3"      # every Wednesday 08:00 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/discover/**"
+      - "scripts/lib/**"
+      - ".github/workflows/discover.yml"
+
+permissions:
+  contents: read
+  issues: write   # comment on / open the review-queue issue
+
+concurrency:
+  group: discover-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Unit tests
+        run: node --test scripts/discover/discover.test.mjs
+
+      # Remembers which leads were already reported, so each one shows up once.
+      # Losing it is harmless: the lookback window (rules.json) caps any repeats.
+      - name: Restore seen-leads memory
+        uses: actions/cache/restore@v4
+        with:
+          path: .discovery
+          key: discovery-seen-${{ github.run_id }}
+          restore-keys: discovery-seen-
+
+      - name: Find leads
+        id: run
+        run: node scripts/discover/discover.mjs
+
+      - name: Job summary
+        if: always() && hashFiles('discovery-report.md') != ''
+        run: cat discovery-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the full results
+        if: always() && hashFiles('discovery-candidates.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-${{ github.run_id }}
+          path: |
+            discovery-report.md
+            discovery-candidates.json
+          retention-days: 30
+
+      - name: Save seen-leads memory
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: .discovery
+          key: discovery-seen-${{ github.run_id }}
+
+      - name: Post leads to the review issue
+        if: github.event_name != 'pull_request' && steps.run.outputs.reviewable != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh label create discovery --repo "$GITHUB_REPOSITORY" --color 1D76DB \
+            --description "Leads found by the weekly discovery job" 2>/dev/null || true
+          gh label create automated --repo "$GITHUB_REPOSITORY" --color EDEDED 2>/dev/null || true
+
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label discovery \
+                       --state open --json number --jq '.[0].number // empty')
+          if [ -z "$existing" ]; then
+            cat > intro.md <<'EOF'
+          New leads from the weekly discovery job are posted here as comments, one per run.
+
+          **How to review:** open the official page, confirm the programme is real, who can apply and what's funded, then add it to `index.html` the usual way and tick its box. Leave this issue open; close it whenever you like and the next run opens a fresh one.
+
+          **How leads are ranked:** an institutional or already-trusted domain raises the score. Fees to apply, requests for bank or Social Security details, wire/gift-card/crypto payment, free webmail contacts, look-alike domains of famous institutions, guarantees and pressure language lower it. Anything with a hard red flag is held back in a collapsed section. Rules live in `scripts/discover/rules.json`.
+          EOF
+            url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "🔎 Opportunity leads to review" \
+                    --label discovery --label automated --body-file intro.md)
+            existing="${url##*/}"
+          fi
+
+          # GitHub comments max out at 65,536 characters; long reports are trimmed and the
+          # full one stays in the run's artifact.
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "$(wc -c < discovery-report.md)" -gt 60000 ]; then
+            { head -c 60000 discovery-report.md; echo; echo; echo "_…trimmed. Full report: [run $GITHUB_RUN_ID]($run_url) › Artifacts._"; } > comment.md
+          else
+            { cat discovery-report.md; echo; echo "_[Run log and full results]($run_url)_"; } > comment.md
+          fi
+          gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file comment.md

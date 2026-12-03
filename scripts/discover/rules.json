@@ -1,0 +1,59 @@
+{
+  "_readme": "Rules the discovery job uses to rank leads and hold back likely scams. Domains already used by entries in index.html are trusted automatically.",
+
+  "relevance": {
+    "_roundupTitles": "Titles of list posts ('Top 20+ Scholarships in Sweden', 'New Scholarships at Oxford, NTU…'): skipped, since they bundle many programmes behind one link.",
+    "roundupTitlePattern": "^(top\\s+\\d+|\\d{1,3}\\+?\\s|new scholarships\\b|list of\\b)",
+    "opportunityTerms": ["scholarship", "fellowship", "summer school", "winter school", "spring school", "summer program", "summer programme", "research program", "research programme", "internship", "REU", "research experience", "travel grant", "travel award", "bursary", "studentship", "PhD position", "PhD programme", "PhD program", "doctoral", "postdoc", "postdoctoral", "graduate program", "lecture series", "training school", "school on", "workshop for students", "grant for students"],
+    "fieldTerms": ["engineering", "mechanical", "aerospace", "aeronautic", "astronautic", "space", "fluid", "fluids", "CFD", "turbulence", "combustion", "physics", "applied math", "computational", "HPC", "high-performance computing", "STEM", "science", "robotics", "energy", "climate", "ocean", "geophysical", "life sciences", "biology", "biomedical", "computer science", "machine learning", "data science"],
+    "excludeTerms": ["journalist", "journalism", "human rights", "humanitarian law", "LLM", "law degree", "creative writing", "visual arts", "performing arts", "essay competition", "beauty", "pageant", "lottery", "sweepstakes", "MBA", "law school", "music", "film festival", "fashion"]
+  },
+
+  "trust": {
+    "trustedSuffixes": [".edu", ".gov", ".mil", ".int", ".europa.eu", ".ac.uk", ".gov.uk", ".ac.jp", ".go.jp", ".ac.kr", ".ac.in", ".ac.za", ".ac.nz", ".ac.at", ".ac.be", ".ac.il", ".ac.cn", ".edu.au", ".gov.au", ".edu.sg", ".gov.sg", ".edu.cn", ".edu.hk", ".edu.tw", ".edu.br", ".gov.br", ".edu.co", ".gov.co", ".edu.mx", ".gob.mx", ".gc.ca", ".admin.ch", ".gouv.fr", ".bund.de", ".cern"],
+
+    "trustedDomains": ["daad.de", "humboldt-foundation.de", "mpg.de", "dlr.de", "helmholtz.de", "fraunhofer.de", "desy.de", "cern.ch", "home.cern", "epfl.ch", "ethz.ch", "esa.int", "eso.org", "embl.org", "ictp.it", "cism.it", "vki.ac.be", "ercoftac.org", "kitp.ucsb.edu", "nsf.gov", "nasa.gov", "nih.gov", "energy.gov", "krellinst.org", "fulbrightonline.org", "fulbright.org", "iie.org", "chevening.org", "marshallscholarship.org", "rhodeshouse.ox.ac.uk", "gatescambridge.org", "schwarzmanscholars.org", "knight-hennessy.stanford.edu", "mitacs.ca", "nserc-crsng.gc.ca", "jsps.go.jp", "studyinjapan.go.jp", "campusfrance.org", "nuffic.nl", "studyinnl.org", "euraxess.ec.europa.eu", "erasmus-plus.ec.europa.eu", "aps.org", "aiaa.org", "asme.org", "iafastro.org", "spacegeneration.org", "royalsociety.org", "wellcome.org", "gatesfoundation.org", "rotary.org", "zonta.org", "oas.org", "iaeste.org", "amgenscholars.com", "pathwaystoscience.org", "the.akdn", "unesco.org", "un.org", "worldbank.org"],
+
+    "aggregatorDomains": ["opportunitydesk.org", "scholars4dev.com", "opportunitiesforafricans.com", "profellow.com", "scholarshipscorner.website", "mastersportal.com", "phdportal.com", "scholarshipportal.com", "afterschoolafrica.com", "opportunitiescorners.com", "youthop.com", "scholarshipdb.net", "findaphd.com", "linkedin.com", "lnkd.in", "news.google.com"],
+
+    "ignoreLinkDomains": ["facebook.com", "twitter.com", "x.com", "instagram.com", "youtube.com", "youtu.be", "tiktok.com", "pinterest.com", "reddit.com", "whatsapp.com", "wa.me", "t.me", "telegram.me", "linkedin.com", "lnkd.in", "google.com", "goo.gl", "gravatar.com", "wordpress.org", "wordpress.com", "feedburner.com", "addtoany.com", "sharethis.com", "amazon.com", "doubleclick.net", "googlesyndication.com", "creativecommons.org"],
+
+    "shortenerDomains": ["bit.ly", "tinyurl.com", "t.co", "lnkd.in", "goo.gl", "ow.ly", "is.gd", "buff.ly", "rebrand.ly", "cutt.ly", "shorturl.at", "rb.gy", "tiny.cc", "s.id", "forms.gle"],
+
+    "riskyTlds": ["xyz", "top", "click", "loan", "work", "buzz", "icu", "monster", "rest", "cfd", "sbs", "cyou", "quest", "gq", "ml", "cf", "tk", "ga"],
+
+    "freeEmailDomains": ["gmail.com", "googlemail.com", "yahoo.com", "yahoo.co.uk", "ymail.com", "hotmail.com", "outlook.com", "live.com", "msn.com", "aol.com", "icloud.com", "me.com", "proton.me", "protonmail.com", "gmx.com", "gmx.de", "mail.com", "mail.ru", "yandex.com", "yandex.ru", "qq.com", "163.com", "126.com", "zoho.com"],
+
+    "brands": {
+      "_readme": "Names scammers impersonate, and the domains that really belong to them. A domain that contains the name but isn't one of these is flagged.",
+      "harvard": ["harvard.edu"],
+      "stanford": ["stanford.edu"],
+      "oxford": ["ox.ac.uk", "oup.com"],
+      "cambridge": ["cam.ac.uk", "gatescambridge.org", "cambridge.org"],
+      "mit": ["mit.edu"],
+      "caltech": ["caltech.edu"],
+      "princeton": ["princeton.edu"],
+      "yale": ["yale.edu"],
+      "nasa": ["nasa.gov"],
+      "fulbright": ["fulbrightonline.org", "fulbright.org", "state.gov", "fulbright.de", "fulbright.org.uk", "fulbright.es", "fulbright.fr", "fulbright.it", "fulbright.be", "fulbright.nl", "fulbright.at", "fulbright.dk", "fulbright.se", "fulbright.no", "fulbright.fi", "fulbright.pl", "fulbright.cz", "fulbright.hu", "fulbright.pt", "fulbright.gr", "fulbright.ie", "fulbright.ca", "fulbright.org.au", "fulbright.org.nz", "fulbright.jp", "fulbright.or.kr", "fulbright.co"],
+      "chevening": ["chevening.org"],
+      "daad": ["daad.de"],
+      "erasmus": ["europa.eu", "erasmusplus.org.uk"],
+      "rhodes": ["rhodeshouse.ox.ac.uk", "rhodestrust.com"],
+      "gates": ["gatescambridge.org", "gatesfoundation.org"],
+      "unesco": ["unesco.org"],
+      "unicef": ["unicef.org"],
+      "worldbank": ["worldbank.org"],
+      "cern": ["cern.ch", "home.cern", "careers.cern"],
+      "nsf": ["nsf.gov"],
+      "nih": ["nih.gov"]
+    }
+  },
+
+  "thresholds": {
+    "strong": 65,
+    "heldBack": 35,
+    "lookbackDays": 21,
+    "maxPagesToFollow": 60
+  }
+}

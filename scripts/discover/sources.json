@@ -1,0 +1,49 @@
+{
+  "_readme": "Where the weekly discovery job looks. Aggregators are leads only: the job follows each post to the provider's own page and scores that. Set enabled:false to pause a source. See README › Discovery for how to add a Google Alerts feed.",
+  "sources": [
+    {
+      "id": "opportunity-desk",
+      "name": "Opportunity Desk",
+      "type": "rss",
+      "kind": "aggregator",
+      "url": "https://opportunitydesk.org/feed/",
+      "followLinks": true,
+      "enabled": true
+    },
+    {
+      "id": "scholars4dev",
+      "name": "Scholars4Dev",
+      "type": "rss",
+      "kind": "aggregator",
+      "url": "https://www.scholars4dev.com/feed/",
+      "followLinks": true,
+      "enabled": true
+    },
+    {
+      "id": "opportunities-for-africans",
+      "name": "Opportunities For Africans",
+      "type": "rss",
+      "kind": "aggregator",
+      "url": "https://www.opportunitiesforafricans.com/feed/",
+      "followLinks": true,
+      "enabled": true
+    },
+    {
+      "id": "google-alert-example",
+      "name": "Google Alert: fluid dynamics summer school (example)",
+      "type": "rss",
+      "kind": "search-alert",
+      "url": "https://www.google.com/alerts/feeds/REPLACE_WITH_YOUR_ALERT_FEED_ID",
+      "followLinks": false,
+      "enabled": false
+    },
+    {
+      "id": "official-page-example",
+      "name": "An official listing page to watch for new links (example)",
+      "type": "html-links",
+      "kind": "official",
+      "url": "https://www.example.edu/summer-programs/",
+      "enabled": false
+    }
+  ]
+}
