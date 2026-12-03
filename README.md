@@ -95,16 +95,17 @@ How it works (code in `scripts/discover/`):
 4. **Score legitimacy (0–100)** in `legitimacy.mjs`, with the reasons listed under each lead:
    - Raises it: the domain is already used by an entry in the index, an institutional domain
      (`.edu`, `.gov`, `.ac.uk`, `.europa.eu`…), or the trusted-organisation list.
-   - Lowers it: fees to apply, requests for bank/card/Social Security details, wire transfer,
+   - Lowers it: fees to apply, asking you to send bank/card/Social Security details, wire transfer,
      gift-card or crypto payment, a Gmail/Yahoo-style contact address, WhatsApp/Telegram contact,
      "guaranteed admission", pressure language ("act now", "limited slots"), too-good weekly pay,
      URL shorteners, bare IP addresses, look-alike domains (`harvard-scholarship.com`), spammy TLDs,
      and no official page at all. "No application fee" doesn't count against it.
-   - **Held back**: any hard red flag (pay-to-apply, bank details, untraceable payment, a domain
-     posing as a famous institution, "you've been selected") hides the lead in a collapsed section,
-     whatever the score. On a university or already-trusted site, fee and payment mentions are only
-     warnings, since real summer schools often charge a registration fee.
-5. **Skip duplicates**: same official URL or near-identical name as an index entry, the same call
+   - **Held back**: any hard red flag (paying to "secure your place", asking you to send bank or
+     card details, untraceable payment, a domain posing as a famous institution, "you've been
+     selected") hides the lead in a collapsed section, whatever the score, as does a score under 35.
+     A plain fee mention is only a warning, since real universities charge application and
+     registration fees; on a university or already-trusted site, payment mentions are warnings too.
+5. **Skip duplicates and list posts**: "Top 20+ scholarships in…" roundups, same official URL or near-identical name as an index entry, the same call
    reposted by several feeds, and anything reported in an earlier run.
 6. **Report**: strong leads first, each with its reasons, a link to the official page, and a draft
    `{ … }` entry with the fields it could guess and `TODO` for the rest.

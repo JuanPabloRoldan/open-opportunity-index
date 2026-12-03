@@ -38,7 +38,24 @@ test("an unknown .org with no red flags needs a closer look, not a block", () =>
 test("pay-to-apply on an unknown site is held back", () => {
   const r = assess("https://best-scholarships.org/apply", "Pay the $50 application fee to secure your place.");
   assert.equal(r.verdict, "held-back");
-  assert.ok(r.signals.some((s) => s.id === "fee" && s.critical));
+  assert.ok(ids(r).includes("fee"));
+});
+
+test("legitimate pages that mention fees, bank accounts or social security aren't held back", () => {
+  for (const text of [
+    "The scholarship covers the application fee and tuition.",
+    "Application fee waiver available for eligible applicants.",
+    "Non-EU applicants pay a university application fee of SEK 900.",
+    "The stipend is paid monthly into your bank account and is subject to social security contributions.",
+  ]) {
+    assert.notEqual(assess("https://www.su.se/scholarships", text).verdict, "held-back", text);
+  }
+});
+
+test("list posts ('Top 20+ Scholarships…') are recognised as roundups", () => {
+  const re = new RegExp(JSON.parse(readFileSync(join(HERE, "rules.json"), "utf8")).relevance.roundupTitlePattern, "i");
+  for (const t of ["Top 20+ Scholarships in Sweden", "New Scholarships at Oxford, NTU", "15 Short-Term Fellowships"]) assert.ok(re.test(t), t);
+  for (const t of ["2027 Turbulence Summer School", "LSE PhD Studentships"]) assert.ok(!re.test(t), t);
 });
 
 test("'no application fee' is not a red flag", () => {

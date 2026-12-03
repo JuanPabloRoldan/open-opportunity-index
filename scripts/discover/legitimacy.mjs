@@ -54,7 +54,7 @@ export function impersonatedBrand(host, trust) {
 // ------------------------------------------------------------ text checks ----
 
 // A phrase only counts if it isn't negated just before it ("no application fee" is fine).
-const NEGATION = /\b(no|not|never|without|free of|waived?|zero|nor|don'?t|doesn'?t|do not|does not|won'?t|will not|never ask(?:s)? for)\b[^.!?]{0,25}$/i;
+const NEGATION = /\b(no|not|never|without|free of|waived?|waiver|exempt(?:ed|ion)? from|covers?|covering|including|includes|reimburse[sd]?|zero|nor|don'?t|doesn'?t|do not|does not|won'?t|will not|never ask(?:s)? for)\b[^.!?]{0,25}$/i;
 
 function findUnnegated(text, re) {
   const g = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
@@ -66,15 +66,19 @@ function findUnnegated(text, re) {
 }
 
 // Each rule: [id, regex, points, critical, human reason]. Critical = held back whatever the score.
+// Rules are written against what scams *ask for*, because legitimate pages mention the same nouns
+// ("stipend paid to your bank account", "social security contributions", "application fee waiver").
 const TEXT_RULES = [
-  ["fee", /\b(application|processing|registration|enrol?ment|admin(?:istration|istrative)?|service|placement|consultancy|evaluation|verification|visa processing)\s+fees?\b/i, -40, true,
-    "asks for a fee to apply or be placed (real scholarships don't charge to apply)"],
-  ["pay-to-apply", /\b(pay|deposit|send)\s+(?:a\s+|the\s+)?(?:small\s+|refundable\s+|one[- ]time\s+)?(?:fee|amount|deposit|payment)\b|\bpay\s+(?:before|upfront|in advance)\b/i, -40, true,
+  // A fee mention alone is only a warning: real degree programmes charge application fees and
+  // scholarship pages often say they cover or waive them. Scam pages nearly always add another flag.
+  ["fee", /\b(application|processing|registration|enrol?ment|admin(?:istration|istrative)?|service|placement|consultancy|evaluation|verification|visa processing)\s+fees?\b(?!\s+(?:waiver|exemption|is waived|are waived|is covered|are covered))/i, -10, false,
+    "mentions a fee to apply or be placed: check it's the university's, not the scholarship's"],
+  ["pay-to-apply", /\b(pay|deposit|send)\s+(?:a\s+|the\s+)?(?:small\s+|refundable\s+|one[- ]time\s+)?(?:fee|amount|deposit|payment)\b|\bpay\s+(?:before|upfront|in advance)\b|\b(?:pay|deposit)\b[^.!?\n]{0,40}\bto (?:secure|claim|confirm|reserve|release|process|unlock) (?:your|the)\b/i, -40, true,
     "asks you to pay before you're accepted"],
   ["money-transfer", /\b(wire transfer|western union|moneygram|gift ?cards?|bitcoin|crypto(?:currency)?|usdt|cash ?app|zelle|venmo)\b/i, -50, true,
     "mentions untraceable payment methods (wire, gift cards, crypto)"],
-  ["sensitive-info", /\b(social security(?: number)?|SSN|bank (?:account|login|details)|routing number|credit card|debit card|card number|CVV|PIN code|online banking)\b/i, -50, true,
-    "asks for bank, card or Social Security details"],
+  ["sensitive-info", /\b(?:send|provide|submit|share|enter|confirm|verify|give us|email)\b[^.!?\n]{0,40}\b(social security number|SSN|bank (?:account|login|details)|routing number|credit card|debit card|card number|CVV|PIN code|online banking)\b/i, -50, true,
+    "asks you to send bank, card or Social Security details"],
   ["unsolicited-win", /\b(you(?:'ve| have) (?:been )?(?:selected|won|awarded|chosen)|congratulations[,!]? you|claim your (?:award|scholarship|prize|grant))\b/i, -40, true,
     "says you've already won something you didn't apply for"],
   ["guarantee", /\b(guaranteed (?:scholarship|admission|acceptance|visa|placement|selection|funding|approval)|100\s?% (?:guaranteed|success|acceptance|approval)|everyone (?:qualifies|wins|is accepted))\b/i, -25, false,
@@ -185,7 +189,7 @@ export function assessLegitimacy(lead, trust, knownDomains = [], thresholds = { 
   // blocks: university summer schools often charge a registration fee paid by bank transfer,
   // and US programmes may need an SSN for stipend payroll. Worth a look, not a scam.
   const signals = [...urlSigs, ...textSignals(lead.text || "", trust).map((s) =>
-    institutional && s.critical && s.id !== "unsolicited-win"
+    institutional && ((s.critical && s.id !== "unsolicited-win") || s.id === "fee")
       ? { ...s, points: -5, critical: false, reason: `${s.reason}; on an institutional site this is usually a cost or paperwork step, so check what it's for` }
       : s)];
   const score = Math.max(0, Math.min(100, BASE_SCORE + signals.reduce((s, x) => s + x.points, 0)));

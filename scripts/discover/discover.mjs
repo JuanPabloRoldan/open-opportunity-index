@@ -55,6 +55,7 @@ const termRe = (terms) => new RegExp(`\\b(${terms.map((t) => t.replace(/[.*+?^${
 const OPP_RE = termRe(relevance.opportunityTerms);
 const FIELD_RE = termRe(relevance.fieldTerms);
 const EXCL_RE = new RegExp(termRe(relevance.excludeTerms).source, "i");
+const ROUNDUP_RE = new RegExp(relevance.roundupTitlePattern, "i");
 
 function relevanceOf(text) {
   if (!OPP_RE.test(text) || EXCL_RE.test(text)) { OPP_RE.lastIndex = 0; return null; }
@@ -147,6 +148,7 @@ async function main() {
   const seenThisRun = new Set();
   leads = leads.filter((l) => {
     if (l.published && !isNaN(l.published) && l.published.getTime() < cutoff) return false;
+    if (ROUNDUP_RE.test(l.title)) return false;
     l.summary = htmlToText(l.summaryHtml || "");
     l.relevance = relevanceOf(`${l.title} ${l.summary}`);
     if (!l.relevance) return false;
