@@ -352,7 +352,7 @@ const SITE = {
   title: "Funding you can actually apply for.",
   repoUrl:   "https://github.com/juanpabloroldan/open-opportunity-index",           // ← your repo
   submitUrl: "https://github.com/juanpabloroldan/open-opportunity-index/issues/new/choose", // ← issue form
-  updated:   "2026-11-30"                    // ← bump when you edit the data
+  updated:   "2026-12-04"                    // ← bump when you edit the data
 };
 
 /* ============================================================================
@@ -711,6 +711,62 @@ const DATA = [
   funding:"stipend", fundNote:"Fellowship stipend + travel", deadline:"Typically winter", verified:"2026-07-16",
   url:"https://gfd.whoi.edu/",
   desc:"A storied ten-week program pairing lectures with an original research project in rotating and stratified fluid dynamics." },
+
+{ name:"CTR² Summer Bootcamp (turbulence, undergrad)", provider:"Center for Turbulence Research, Stanford University", type:"summer-school",
+  dest:"United States", levels:["undergrad"], fields:["fluids","mechanical","aerospace","physics"], scope:"worldwide",
+  scopeNote:"For advanced undergraduates and community-college students. No citizenship rule is published; confirm with turbulence@stanford.edu.",
+  funding:"partial", fundNote:"No fee to attend; stipend, travel and housing not stated", deadline:"2027 dates announced early 2027 (runs in odd years)", verified:"2026-12-04",
+  url:"https://ctr.stanford.edu/node/1496",
+  desc:"CTR's undergraduate outreach bootcamp, an introduction to turbulence research held in the years between the CTR Summer Program." },
+
+{ name:"Quantum Computing Summer School Fellowship", provider:"Los Alamos National Laboratory (ISTI)", type:"summer-school",
+  dest:"United States", levels:["undergrad","masters","phd"], fields:["physics","cs","engineering","any"], scope:"worldwide",
+  scopeNote:"Upper-division undergraduates and early graduate students in any science field; US citizenship and visa are not required.",
+  funding:"stipend", fundNote:"$15k–$22k fellowship by academic rank (about 20 awards); travel and housing not stated", deadline:"Typically mid-Jan (Jan 17 for 2027)", verified:"2026-12-04",
+  url:"https://www.lanl.gov/engage/collaboration/internships/summer-schools/quantumschool/",
+  desc:"A ten-week summer school at Los Alamos that pairs intensive quantum computing lectures with a mentored research project." },
+
+{ name:"USEQIP — Undergraduate School on Experimental Quantum Information Processing", provider:"Institute for Quantum Computing, University of Waterloo", type:"summer-school",
+  dest:"Canada", levels:["undergrad"], fields:["physics","engineering","cs"], scope:"worldwide",
+  scopeNote:"Aimed at students about a year from finishing an undergraduate degree in physics, engineering, chemistry, maths or CS; all interested students may apply. About 30 places.",
+  funding:"partial", fundNote:"No cost to attend; travel bursaries available", deadline:"Typically early Jan (Jan 3 for 2027)", verified:"2026-12-04",
+  url:"https://uwaterloo.ca/institute-for-quantum-computing/programs/useqip",
+  desc:"Two weeks of quantum information lectures and hands-on labs with real experimental platforms at Waterloo's IQC." },
+
+{ name:"Argonne Training Program on Extreme-Scale Computing (ATPESC)", provider:"Argonne Leadership Computing Facility (US DOE)", type:"summer-school",
+  dest:"United States", levels:["phd","postdoc"], fields:["cs","engineering","physics","fluids"], scope:"worldwide",
+  scopeNote:"Grad students, postdocs and early-career researchers with real MPI/OpenMP experience on an HPC system; foreign nationals can apply under extra requirements. Past attendees are ineligible.",
+  funding:"full", fundNote:"Argonne covers travel, lodging and meals for the two weeks", deadline:"Typically late Feb", verified:"2026-12-04",
+  url:"https://extremecomputingtraining.anl.gov/",
+  desc:"Two intensive weeks on programming, tools and numerical libraries for the largest supercomputers, taught by the people who build them (about 70 participants a year)." },
+
+{ name:"Science Undergraduate Laboratory Internships (SULI)", provider:"US Dept. of Energy, Office of Science", type:"internship",
+  dest:"United States", levels:["undergrad","recent-grad"], fields:["any","engineering","physics","cs","fluids"], scope:"us-only",
+  scopeNote:"US citizens or permanent residents, 18+, GPA 3.0+. Undergraduates, or recent graduates within two years of an associate's or bachelor's degree (including those now in grad school). Holding only a master's is not listed as eligible.",
+  funding:"stipend", fundNote:"Weekly stipend, round-trip travel and housing help for non-local interns", deadline:"Typically early Jan for summer (Jan 6 for 2027); also spring and fall terms", verified:"2026-12-04",
+  url:"https://science.osti.gov/wdts/suli",
+  desc:"DOE's flagship undergraduate research internship, placing students on a mentored project at one of 17 national laboratories for 10 weeks." },
+
+{ name:"Supercomputer Institute", provider:"Los Alamos National Laboratory", type:"internship",
+  dest:"United States", levels:["undergrad","masters","recent-grad"], fields:["cs","engineering","any"], scope:"us-only",
+  scopeNote:"Rising juniors and seniors, master's students and recent graduates in any major. Requires a Q clearance, which effectively means US citizens only.",
+  funding:"stipend", fundNote:"Paid 11-week internship; housing resources provided", deadline:"First Tuesday of January (Jan 5 for 2027)", verified:"2026-12-04",
+  url:"https://www.lanl.gov/engage/collaboration/internships/summer-schools/supercomputer",
+  desc:"An 11-week crash course in building, running and administering HPC clusters, ending in a team project on real hardware." },
+
+{ name:"Computational Physics Student Summer Workshop", provider:"Los Alamos National Laboratory (XCP Division)", type:"summer-school",
+  dest:"United States", levels:["undergrad","masters","phd"], fields:["physics","fluids","mechanical","cs","engineering"], scope:"restricted",
+  scopeNote:"Graduate students and advanced undergraduates (at least one year of university) from within the United States.",
+  funding:"stipend", fundNote:"$13k–$18.5k fellowship by academic rank; travel, food and housing are on you", deadline:"Typically early Jan (Jan 10 for 2027)", verified:"2026-12-04",
+  url:"https://www.lanl.gov/engage/organizations/xcp/computational-physics-student-summer-workshop",
+  desc:"Ten weeks of team research with LANL mentors on computational physics problems such as hydrodynamics, transport and multiphysics simulation." },
+
+{ name:"Parallel Computing Summer Research Internship", provider:"Los Alamos National Laboratory (XCP Division)", type:"internship",
+  dest:"United States", levels:["undergrad","masters","phd"], fields:["cs","physics","engineering","fluids"], scope:"restricted",
+  scopeNote:"Eligibility and stipend details are not shown on the official page; confirm with apply-parallelcomputing@lanl.gov before applying.",
+  funding:"varies", fundNote:"Stipend details not published on the page", deadline:"Typically early Jan (Jan 10 for 2027)", verified:"2026-12-04",
+  url:"https://www.lanl.gov/engage/organizations/xcp/parallel-computing-summer-research-internship",
+  desc:"Ten weeks of HPC training followed by paired research projects with LANL mentors on modern parallel and GPU computing." },
 
 /* ---- RESEARCH EXCHANGE & MOBILITY (transfer / visiting programs) ---- */
 { name:"Mitacs Globalink Research Internship", provider:"Mitacs (Canada)", type:"internship",
