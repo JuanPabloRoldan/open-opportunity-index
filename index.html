@@ -352,7 +352,7 @@ const SITE = {
   title: "Funding you can actually apply for.",
   repoUrl:   "https://github.com/juanpabloroldan/open-opportunity-index",           // ← your repo
   submitUrl: "https://github.com/juanpabloroldan/open-opportunity-index/issues/new/choose", // ← issue form
-  updated:   "2026-12-04"                    // ← bump when you edit the data
+  updated:   "2026-12-18"                    // ← bump when you edit the data
 };
 
 /* ============================================================================
@@ -567,8 +567,8 @@ const DATA = [
 
 { name:"CERN Summer Student Programme", provider:"CERN", type:"internship",
   dest:"Switzerland", levels:["undergrad","masters"], fields:["physics","engineering","cs"], scope:"restricted",
-  scopeNote:"Member-state track and a separate (smaller) non-member-state track.",
-  funding:"stipend", fundNote:"Subsistence allowance + travel", deadline:"Typically Jan", verified:"2026-07-16",
+  scopeNote:"Bachelor's and master's students in physics, computing, engineering or maths; all nationalities may apply (member and non-member state listings). Students from Canada, Japan and the US apply through their national programmes.",
+  funding:"stipend", fundNote:"CHF 94/day net subsistence allowance, CERN health insurance, travel depending on circumstances", deadline:"Typically end of Jan", verified:"2026-12-18",
   url:"https://careers.cern/summer",
   desc:"Weeks of lectures plus hands-on work in a major physics-and-engineering lab." },
 
@@ -782,6 +782,69 @@ const DATA = [
   funding:"full", fundNote:"Housing, SGD 6,000 stipend, travel grant up to SGD 1,500 and visa fees (international); local scholars get housing, stipend and Japan airfare. Bring your own health insurance", deadline:"Typically opens Nov, closes ~1 Feb", verified:"2026-11-30",
   url:"https://www.dbs.nus.edu.sg/outreach/amgen-scholars-program/",
   desc:"An eight-week summer research placement in an NUS life-sciences lab, followed by the Amgen Scholars Asia symposium in Japan where you present your project." },
+
+{ name:"UTRIP — University of Tokyo Research Internship Program", provider:"School of Science, The University of Tokyo", type:"internship",
+  dest:"Japan", levels:["undergrad"], fields:["physics","bio"], scope:"worldwide",
+  scopeNote:"Bachelor's students in a natural science at a university outside Japan, with at least one full year done (priority to 3rd-years in 4-year degrees). Hosts physics, astronomy, chemistry, earth & planetary science and biology labs. TOEFL or equivalent usually required.",
+  funding:"full", fundNote:"Free housing plus a one-time JPY 140,000–170,000 scholarship (by home region) meant to cover airfare; US-enrolled students can instead get a FUTI award up to $2,000", deadline:"Typically Nov–late Dec (25 Dec 2026, 17:00 JST, for 2027)", verified:"2026-12-18",
+  url:"https://www.s.u-tokyo.ac.jp/en/utrip/",
+  desc:"A six-week, full-time summer research internship in a University of Tokyo science lab, with a cohort of international undergraduates." },
+
+{ name:"Fields Undergraduate Summer Research Program (FUSRP)", provider:"Fields Institute for Research in Mathematical Sciences", type:"internship",
+  dest:"Canada (Toronto / London, ON)", levels:["undergrad"], fields:["cs","physics"], scope:"worldwide",
+  scopeNote:"Undergraduates from anywhere in the world; mathematics-based projects (applied maths, data science, CS). Some projects ask for senior students or set course prerequisites.",
+  funding:"partial", fundNote:"Fields covers most travel and on-site expenses; no stipend mentioned", deadline:"Typically early Jan (4 Jan 2027; reference letters 11 Jan)", verified:"2026-12-18",
+  url:"https://www.fields.utoronto.ca/activities/26-27/FUSRP",
+  desc:"Two months (June–July) working in a small team on a supervised mathematical-sciences research project at the Fields Institute or Western University." },
+
+{ name:"Vienna BioCenter Summer School", provider:"Vienna BioCenter (IMP, IMBA, GMI, Max Perutz Labs)", type:"internship",
+  dest:"Austria", levels:["undergrad","masters"], fields:["bio"], scope:"worldwide",
+  scopeNote:"Undergraduates and early master's students from any country with at least two years of university done, in life sciences or a related computational field. A 'Talents for Future' track reserves places for students from less-privileged backgrounds.",
+  funding:"full", fundNote:"About €820/month net stipend, free housing, travel to Vienna, transport pass, visa costs and insurance; no application fee", deadline:"Typically mid-Jan (11 Jan 2027)", verified:"2026-12-18",
+  url:"https://training.vbc.ac.at/summer-school/",
+  desc:"A nine-week summer research placement in one of the Vienna BioCenter's life-science institutes." },
+
+{ name:"MPIA Summer Internship", provider:"Max Planck Institute for Astronomy", type:"internship",
+  dest:"Germany (Heidelberg)", levels:["undergrad","masters"], fields:["physics","cs"], scope:"worldwide",
+  scopeNote:"Bachelor's and master's students worldwide; not open to PhD students or anyone who finished a master's in 2025 or earlier. Non-EU bachelor's students need 4+ completed semesters by the start and must still be enrolled after the internship.",
+  funding:"full", fundNote:"About €1,000/month net salary with social benefits, travel support, help finding housing", deadline:"Typically mid-Jan (14 Jan 2027, 11:59 CET)", verified:"2026-12-18",
+  url:"https://www.mpia.de/en/careers/internships/summer",
+  desc:"Up to three months of full-time, in-person astronomy research with an MPIA group in Heidelberg." },
+
+{ name:"Kupcinet-Getz International Summer Program", provider:"Weizmann Institute of Science", type:"internship",
+  dest:"Israel", levels:["undergrad","masters","recent-grad"], fields:["physics","cs","bio"], scope:"worldwide",
+  scopeNote:"Bachelor's or master's students (not PhD) past their first year, or recent bachelor's graduates, from any country. GPA 3.6/4.0 or equivalent in your major; physics, chemistry, life sciences, maths or CS.",
+  funding:"stipend", fundNote:"US$1,100 stipend, free dorm housing, up to US$400 flight subsidy, medical insurance, partial meal subsidy; no fees", deadline:"Typically opens Dec, closes ~20 Jan (20 Jan 2027)", verified:"2026-12-18",
+  url:"https://info.weizmann.ac.il/kupcinet-getz-international-summer-program/",
+  desc:"An eight-week summer (mid-June to early August) doing research in a Weizmann lab alongside a large international cohort." },
+
+{ name:"CERN openlab Summer Student Programme", provider:"CERN openlab", type:"internship",
+  dest:"Switzerland", levels:["undergrad","masters"], fields:["cs","engineering"], scope:"restricted",
+  scopeNote:"Bachelor's or master's students (not PhD) in IT, computer science or a related field with at least 6 semesters done, enrolled for the whole summer. CERN lists non-member-state nationals as a possible, not guaranteed, recruitment.",
+  funding:"stipend", fundNote:"CHF 94/day net subsistence allowance, CERN health insurance, travel to Geneva", deadline:"Typically Dec–late Jan (21 Jan 2027)", verified:"2026-12-18",
+  url:"https://openlab.cern/cern-openlab-summer-student-programme",
+  desc:"A two-month summer (from late June) working on computing and IT projects with CERN openlab teams." },
+
+{ name:"Chemers Neustein Summer Undergraduate Research Fellowship (SURF)", provider:"The Rockefeller University", type:"internship",
+  dest:"United States (New York)", levels:["undergrad"], fields:["bio","physics"], scope:"worldwide",
+  scopeNote:"College sophomores and juniors majoring in life or physical sciences; international students are eligible (US sanctions rules apply to Iran-based applicants). About 25 places.",
+  funding:"stipend", fundNote:"US$6,500 stipend for 10 weeks and free housing for non-commuters; travel not covered", deadline:"Typically 1 Feb (1 Feb 2027, reviewed as received)", verified:"2026-12-18",
+  url:"https://www.rockefeller.edu/education-and-training/surf/application-information/",
+  desc:"Ten weeks (June–August) of full-time research in a Rockefeller lab, matched to your interests by the Dean's Office." },
+
+{ name:"OIST Research Internship", provider:"Okinawa Institute of Science and Technology", type:"internship",
+  dest:"Japan", levels:["undergrad","masters","recent-grad"], fields:["physics","cs","bio"], scope:"worldwide",
+  scopeNote:"Students in the last two years of a bachelor's, any master's student, or bachelor's/master's graduates; current or past PhD students are not eligible. Enrolled students need home-institution approval. Runs 4–6 months, not just summer.",
+  funding:"full", fundNote:"JPY 2,400 per working day allowance, furnished housing and one round-trip flight; JPY 5,000 non-refundable application fee", deadline:"Two rounds: mid-Oct (spring start) and mid-Apr (fall start; 15 Apr 2027)", verified:"2026-12-18",
+  url:"https://www.oist.jp/admissions/research-internship/apply-research-internship",
+  desc:"A 4–6 month research placement in an OIST unit of your choice, from physics and quantum science to neuroscience and marine biology." },
+
+{ name:"KAUST Visiting Student Research Program (VSRP)", provider:"King Abdullah University of Science and Technology", type:"internship",
+  dest:"Saudi Arabia", levels:["undergrad","masters"], fields:["engineering","cs","physics","bio"], scope:"worldwide",
+  scopeNote:"Undergraduates in 3rd year or above and master's students, GPA 3.5/4.0 or equivalent; not open to PhD students or KAUST students/alumni.",
+  funding:"full", fundNote:"US$1,000/month stipend, private room, round-trip airfare", deadline:"Rolling, year-round; pick your own 2–6 month window", verified:"2026-12-18",
+  url:"https://admissions.kaust.edu.sa/study/internships",
+  desc:"A 2–6 month research internship with a KAUST faculty lab in science or engineering, starting whenever suits you." },
 
 { name:"IAESTE Traineeships", provider:"Int'l Association for the Exchange of Students for Technical Experience", type:"exchange",
   dest:"80+ member countries", levels:["undergrad","masters"], fields:["engineering","cs","physics","mechanical"], scope:"restricted",
